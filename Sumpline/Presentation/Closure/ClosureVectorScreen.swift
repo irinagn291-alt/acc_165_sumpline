@@ -161,7 +161,9 @@ struct ClosureVectorScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     ClosureVectorScreen(digest: .preview)
         .background(SumplineInk.wetDark)
 }
+#endif

@@ -52,7 +52,9 @@ struct CaveReferenceView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CaveReferenceView()
         .background(SumplineInk.wetDark)
 }
+#endif

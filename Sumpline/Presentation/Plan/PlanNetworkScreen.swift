@@ -181,7 +181,9 @@ struct PlanNetworkScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     PlanNetworkScreen(digest: .preview)
         .background(SumplineInk.wetDark)
 }
+#endif

@@ -71,7 +71,9 @@ struct CaveShelfScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CaveShelfScreen(container: .preview(), selected: nil, onChoose: { _ in })
         .background(SumplineInk.wetDark)
 }
+#endif

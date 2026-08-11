@@ -105,6 +105,8 @@ struct SumplineShellView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     SumplineShellView(container: .preview())
 }
+#endif

@@ -23,7 +23,9 @@ struct DepthProfileScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     DepthProfileScreen(digest: .preview, onPick: { _ in })
         .background(SumplineInk.wetDark)
 }
+#endif

@@ -137,7 +137,9 @@ struct CaveSettingsView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CaveSettingsView(container: .preview(), onSaved: {})
         .background(SumplineInk.wetDark)
 }
+#endif

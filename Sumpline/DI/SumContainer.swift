@@ -44,9 +44,11 @@ final class SumContainer {
         )
     }
 
+    #if DEBUG
     static func preview() -> SumContainer {
         SumContainer(store: try! CaveDataStore(location: .inMemory))
     }
+    #endif
 
     var computeStats: ComputeSurveyStatsUseCase {
         ComputeSurveyStatsUseCase(

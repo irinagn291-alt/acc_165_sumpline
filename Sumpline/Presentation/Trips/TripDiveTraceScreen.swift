@@ -162,7 +162,9 @@ struct TripDiveTraceScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     TripDiveTraceScreen(digest: .preview)
         .background(SumplineInk.wetDark)
 }
+#endif

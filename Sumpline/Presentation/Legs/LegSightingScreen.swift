@@ -270,7 +270,9 @@ struct LegSightingScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     LegSightingScreen(container: .preview(), digest: .preview, onSaved: {})
         .background(SumplineInk.wetDark)
 }
+#endif

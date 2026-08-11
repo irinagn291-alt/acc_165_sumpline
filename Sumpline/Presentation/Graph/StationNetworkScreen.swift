@@ -139,7 +139,9 @@ struct StationNetworkScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     StationNetworkScreen(digest: .preview)
         .background(SumplineInk.wetDark)
 }
+#endif

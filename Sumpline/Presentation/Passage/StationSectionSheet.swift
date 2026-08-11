@@ -109,6 +109,8 @@ struct StationSectionSheet: View {
     }
 }
 
+#if DEBUG
 #Preview {
     StationSectionSheet(station: "A2", digest: .preview)
 }
+#endif

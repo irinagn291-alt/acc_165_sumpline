@@ -61,7 +61,9 @@ struct EquipmentChecklistView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     EquipmentChecklistView(container: .preview())
         .background(SumplineInk.wetDark)
 }
+#endif

@@ -180,7 +180,9 @@ struct PitchElevationScreen: View {
     }
 }
 
+#if DEBUG
 #Preview {
     PitchElevationScreen(container: .preview(), caveID: nil)
         .background(SumplineInk.wetDark)
 }
+#endif
