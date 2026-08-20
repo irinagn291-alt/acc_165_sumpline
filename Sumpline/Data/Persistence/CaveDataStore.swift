@@ -9,6 +9,7 @@ public final class CaveDataStore: @unchecked Sendable {
 
     nonisolated(unsafe) private static let sharedModel: NSManagedObjectModel = CaveModelBuilder.makeModel()
     private let container: NSPersistentContainer
+    private let writer: NSManagedObjectContext
 
     public init(location: Location = .onDisk, name: String = "SumplineSurvey") throws {
         let persistentContainer = NSPersistentContainer(name: name, managedObjectModel: Self.sharedModel)
@@ -35,22 +36,18 @@ public final class CaveDataStore: @unchecked Sendable {
 
         persistentContainer.viewContext.automaticallyMergesChangesFromParent = true
         persistentContainer.viewContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
+        let writerContext = persistentContainer.newBackgroundContext()
+        writerContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
+        writerContext.automaticallyMergesChangesFromParent = true
         self.container = persistentContainer
+        self.writer = writerContext
     }
 
-    @concurrent
     public func perform<T: Sendable>(
         _ body: @escaping @Sendable (NSManagedObjectContext) throws -> T
     ) async throws -> T {
-        try await withCheckedThrowingContinuation { continuation in
-            container.performBackgroundTask { context in
-                context.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
-                do {
-                    continuation.resume(returning: try body(context))
-                } catch {
-                    continuation.resume(throwing: error)
-                }
-            }
+        try await writer.perform { [writer] in
+            try body(writer)
         }
     }
 }

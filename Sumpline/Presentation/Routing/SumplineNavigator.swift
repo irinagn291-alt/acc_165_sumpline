@@ -53,4 +53,6 @@ final class SumplineNavigator: ObservableObject {
     @Published var notebookOpen = false
     @Published var focus: StationFocus?
     @Published var caveID: UUID?
+    @Published var caves: [CaveRecord] = []
+    @Published var caveDigests: [SurveyDigest] = []
 }

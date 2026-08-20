@@ -4,6 +4,7 @@ struct NotebookSheet: View {
     let container: SumContainer
     @ObservedObject var navigator: SumplineNavigator
     let digest: SurveyDigest
+    let caveDigests: [SurveyDigest]
     let onChange: () -> Void
     @Environment(\.dismiss) private var dismiss
 
@@ -86,7 +87,7 @@ struct NotebookSheet: View {
         case .rigging:
             PitchElevationScreen(container: container, caveID: digest.cave?.id)
         case .caves:
-            CaveShelfScreen(container: container, selected: digest.cave?.id) { caveID in
+            CaveShelfScreen(container: container, selected: digest.cave?.id, digests: caveDigests) { caveID in
                 navigator.caveID = caveID
                 onChange()
                 dismiss()

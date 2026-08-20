@@ -3,13 +3,14 @@ import SwiftUI
 struct CaveShelfScreen: View {
     let container: SumContainer
     let selected: UUID?
+    var digests: [SurveyDigest] = []
     let onChoose: (UUID) -> Void
-    @State private var digests: [SurveyDigest] = []
+    @State private var loadedDigests: [SurveyDigest] = []
 
     var body: some View {
         ScrollView {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(digests, id: \.cave?.id) { digest in
+                ForEach(visibleDigests, id: \.shelfID) { digest in
                     card(digest)
                 }
             }
@@ -17,7 +18,7 @@ struct CaveShelfScreen: View {
             .padding(.bottom, 24)
         }
         .overlay {
-            if digests.isEmpty {
+            if visibleDigests.isEmpty {
                 SumplineNote(
                     headline: "No caves on the shelf",
                     detail: "Each card carries the cave's own profile, drawn from its reduced legs."
@@ -25,6 +26,11 @@ struct CaveShelfScreen: View {
             }
         }
         .task { await load() }
+        .onAppear { Task { await load() } }
+    }
+
+    private var visibleDigests: [SurveyDigest] {
+        loadedDigests.isEmpty ? digests : loadedDigests
     }
 
     private func card(_ digest: SurveyDigest) -> some View {
@@ -67,8 +73,12 @@ struct CaveShelfScreen: View {
                 built.append(digest)
             }
         }
-        digests = built
+        loadedDigests = built
     }
+}
+
+private extension SurveyDigest {
+    var shelfID: String { cave?.id.uuidString ?? "empty" }
 }
 
 #if DEBUG

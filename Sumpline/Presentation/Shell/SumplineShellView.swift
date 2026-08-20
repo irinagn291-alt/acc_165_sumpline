@@ -4,7 +4,6 @@ struct SumplineShellView: View {
     let container: SumContainer
     @StateObject private var navigator = SumplineNavigator()
     @State private var digest = SurveyDigest.empty
-    @State private var caves: [CaveRecord] = []
     @State private var booted = false
     @State private var bootError: String?
 
@@ -41,7 +40,7 @@ struct SumplineShellView: View {
             SumplineHeader(
                 caveName: digest.cave?.name ?? "Sumpline",
                 banner: digest.banner,
-                caves: caves,
+                caves: navigator.caves,
                 onPickCave: { id in
                     navigator.caveID = id
                     Task { await reload() }
@@ -58,7 +57,7 @@ struct SumplineShellView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .sheet(isPresented: $navigator.notebookOpen) {
-            NotebookSheet(container: container, navigator: navigator, digest: digest) {
+            NotebookSheet(container: container, navigator: navigator, digest: digest, caveDigests: navigator.caveDigests) {
                 Task { await reload() }
             }
         }
@@ -96,7 +95,15 @@ struct SumplineShellView: View {
 
     private func reload() async {
         do {
-            caves = try await container.caveRepository.fetchAll().sorted { $0.name < $1.name }
+            let caves = try await container.caveRepository.fetchAll().sorted { $0.name < $1.name }
+            navigator.caves = caves
+            var digests: [SurveyDigest] = []
+            for cave in caves {
+                if let built = try? await container.buildDigest(caveID: cave.id) {
+                    digests.append(built)
+                }
+            }
+            navigator.caveDigests = digests
             digest = try await container.buildDigest(caveID: navigator.caveID)
             navigator.caveID = digest.cave?.id
         } catch {
